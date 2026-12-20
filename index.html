@@ -260,7 +260,7 @@ a:focus-visible{outline:2px solid var(--g);outline-offset:3px}
       <div class="r3">
         <label>Nerede oturuyorsun?<select id="b-ilce" name="ilce"><option value="">Seç</option><option>Darıca</option><option>Gebze</option><option>Çayırova</option><option>Diğer</option></select></label>
         <label>Yaşın<input id="b-yas" name="yas" inputmode="numeric" required></label>
-        <label>Deneyimin<select id="b-deneyim" name="deneyim"><option value="">Seç</option><option>Profesyonel olarak çalıştım</option><option>Kendi sosyal medyamda ya da hobi olarak</option><option>Deneyimim yok, öğrenmek istiyorum</option></select></label>
+        <label>Deneyimin<select id="b-deneyim" name="deneyim"><option value="">Seç</option><option value="Evet, profesyonel olarak çalıştım">Profesyonel olarak çalıştım</option><option value="Evet, kendi sosyal medyamda ya da hobi olarak">Kendi sosyal medyamda ya da hobi olarak</option><option value="Hayır, ama öğrenmek ve denemek istiyorum">Deneyimim yok, öğrenmek istiyorum</option></select></label>
       </div>
       <div class="r2">
         <label>Instagram, YouTube ya da TikTok adın <i>(isteğe bağlı)</i><input id="b-sosyal" name="sosyal"></label>
@@ -270,7 +270,7 @@ a:focus-visible{outline:2px solid var(--g);outline-offset:3px}
         <label class="cb"><input type="checkbox" id="b-ek1" value="Kamera">Kamera</label>
         <label class="cb"><input type="checkbox" id="b-ek2" value="Işık">Işık</label>
         <label class="cb"><input type="checkbox" id="b-ek3" value="Mikrofon">Mikrofon</label>
-        <label class="cb"><input type="checkbox" id="b-ek4" value="Kurgu bilgisayarı">Kurgu bilgisayarı</label>
+        <label class="cb"><input type="checkbox" id="b-ek4" value="Kurgu yapabileceğim bilgisayar">Kurgu bilgisayarı</label>
       </fieldset>
       <fieldset id="b-zaman"><legend>Genelde hangi zamanlarda uygunsun?</legend>
         <label class="cb"><input type="checkbox" id="b-z1" value="Hafta içi gündüz">Hafta içi gündüz</label>
@@ -279,7 +279,7 @@ a:focus-visible{outline:2px solid var(--g);outline-offset:3px}
       </fieldset>
       <label>Kendini birkaç cümleyle anlat: neden bizimle çalışmak istiyorsun?<textarea id="b-anlat" name="anlat" rows="4" required></textarea></label>
       <details><summary>Kişisel verilerinle ilgili aydınlatma metni</summary>
-        <p>Ajans bimedya 360° Digital &amp; Creative ("Ajans bimedya") olarak bu formda paylaştığın ad soyad, telefon numarası, e-posta adresi, sosyal medya kullanıcı adı, yaş, oturduğun ilçe, örnek çalışma bağlantıları ve başvuru yanıtlarını yalnızca ekip başvurunu değerlendirmek ve seninle iletişime geçmek için kullanırız. Bilgilerin üçüncü kişilerle paylaşılmaz; başvurun ajansın e-posta adresine iletilir ve orada saklanır. Başvuru süreci bittikten sonra bilgilerin en fazla 1 yıl saklanır, ardından silinir. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki haklarını kullanmak için 0540 226 01 23 numaralı telefondan bize ulaşabilirsin.</p>
+        <p>Ajans bimedya 360° Digital &amp; Creative ("Ajans bimedya") olarak bu formda paylaştığın ad soyad, telefon numarası, e-posta adresi, sosyal medya kullanıcı adı, yaş, oturduğun ilçe, örnek çalışma bağlantıları ve başvuru yanıtlarını yalnızca ekip başvurunu değerlendirmek ve seninle iletişime geçmek için kullanırız. Bilgilerin üçüncü kişilerle paylaşılmaz; başvurun Google hizmetlerinde saklanır ve ajansın e-posta adresine bildirilir. Başvuru süreci bittikten sonra bilgilerin en fazla 1 yıl saklanır, ardından silinir. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki haklarını kullanmak için 0540 226 01 23 numaralı telefondan bize ulaşabilirsin.</p>
       </details>
       <label class="cb"><input type="checkbox" id="b-onay">Aydınlatma metnini okudum; bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.</label>
       <p class="err" id="b-err" role="alert"></p>
@@ -397,8 +397,8 @@ a:focus-visible{outline:2px solid var(--g);outline-offset:3px}
   });
   link();
 
-  // Ekip başvuru formu: yayında e-postaya iletilir (FormSubmit). MAIL boşsa ya da Claude önizlemesindeyse gönderim kapalı.
-  const MAIL = 'ajansbimedya@gmail.com';
+  // Ekip başvuru formu: Google Formlar'a arka planda gönderilir (form 15pRwT…, yanıtlar Google'da, e-posta bildirimi Google'dan).
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdD0viP69IFd3RaAtFhxHiDq9-0w-0s9lUBim4s3DVT6NxIEQ/formResponse';
   const bf = $('bf');
   const secili = id => [...document.querySelectorAll('#'+id+' input:checked')].map(x => x.value);
   // Reklamdan gelen (ör. ?basvuru=sunucu&utm_source=instagram&utm_campaign=sunucu-ilani): rol hazır seçili, kaynak başvuruya yazılır.
@@ -424,28 +424,36 @@ a:focus-visible{outline:2px solid var(--g);outline-offset:3px}
       return;
     }
     $('b-err').textContent = '';
-    const veri = {
-      _subject: 'Ekip başvurusu: ' + $('b-ad').value.trim() + ' ' + $('b-soyad').value.trim() + ' (' + secili('b-rol').join(', ') + ')',
-      _template: 'table', _captcha: 'false',
-      'Ad soyad': $('b-ad').value.trim() + ' ' + $('b-soyad').value.trim(),
-      'Telefon': $('b-tel').value.trim(), 'E-posta': $('b-eposta').value.trim() || '-',
-      'Alan': secili('b-rol').join(', '), 'İlçe': $('b-ilce').value, 'Yaş': $('b-yas').value.trim(),
-      'Deneyim': $('b-deneyim').value, 'Sosyal medya': $('b-sosyal').value.trim() || '-',
-      'Örnek çalışmalar': $('b-ornek').value.trim() || '-', 'Ekipman': secili('b-ekipman').join(', ') || '-',
-      'Uygun zamanlar': secili('b-zaman').join(', '), 'Kendini anlatışı': $('b-anlat').value.trim(),
-      'Aydınlatma onayı': 'Evet', 'Kaynak': KAYNAK
-    };
+    // Google Form'a arka planda gönderilir; ziyaretçi sitede kalır.
+    const E = {ad:1947521796, tel:135065653, eposta:821023730, rol:1214272699, ilce:2110183996, yas:1909330205, deneyim:708229891, sosyal:414913636, ornek:2035850248, ekipman:610532354, zaman:574836035, anlat:1205702029, onay:563049452, kaynak:2086449824};
+    const p = new URLSearchParams();
+    const ekle = (k, v) => { if (v) p.append('entry.' + E[k], v); };
+    ekle('ad', $('b-ad').value.trim() + ' ' + $('b-soyad').value.trim());
+    ekle('tel', $('b-tel').value.trim());
+    ekle('eposta', $('b-eposta').value.trim());
+    secili('b-rol').forEach(v => ekle('rol', v));
+    if ($('b-ilce').value === 'Diğer') { ekle('ilce', '__other_option__'); p.append('entry.' + E.ilce + '.other_option_response', 'Diğer'); }
+    else ekle('ilce', $('b-ilce').value);
+    ekle('yas', $('b-yas').value.trim());
+    ekle('deneyim', $('b-deneyim').value);
+    ekle('sosyal', $('b-sosyal').value.trim());
+    ekle('ornek', $('b-ornek').value.trim());
+    secili('b-ekipman').forEach(v => ekle('ekipman', v));
+    secili('b-zaman').forEach(v => ekle('zaman', v));
+    ekle('anlat', $('b-anlat').value.trim());
+    ekle('kaynak', KAYNAK);
+    ekle('onay', 'Aydınlatma metnini okudum; bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.');
     const btn = $('b-gonder');
-    if (!MAIL || /claude/i.test(location.hostname)) { $('b-err').textContent = 'Bu önizlemede gönderim kapalı. Site kendi adresinde yayına alınınca başvurular doğrudan e-postamıza gelecek.'; return; }
+    if (/claude/i.test(location.hostname)) { $('b-err').textContent = 'Bu önizlemede gönderim kapalı. Gerçek sitede (ajansbimedya.com) çalışır.'; return; }
     btn.disabled = true; btn.textContent = 'Gönderiliyor…';
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 20000);
     try {
-      const r = await fetch('https://formsubmit.co/ajax/' + MAIL, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(veri)});
-      if (!r.ok) throw new Error(r.status);
+      await fetch(FORM, {method:'POST', mode:'no-cors', body:p, signal:ac.signal});
       bf.reset(); if (ROL) $(ROL).checked = true;
       $('b-ok').textContent = 'Başvurun bize ulaştı, teşekkürler! Başvuruları tek tek inceliyoruz; uygun bulursak seninle telefondan iletişime geçeceğiz.';
     } catch (err) {
       $('b-err').textContent = 'Başvurun şu an gönderilemedi. Lütfen biraz sonra yeniden dene ya da 0540 226 01 23 numarasından bize ulaş.';
-    } finally { btn.disabled = false; btn.textContent = 'Başvurumu gönder'; }
+    } finally { clearTimeout(t); btn.disabled = false; btn.textContent = 'Başvurumu gönder'; }
   });
 }
 </script>
