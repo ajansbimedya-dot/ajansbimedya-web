@@ -30,18 +30,25 @@ nav a.cta:hover,nav a.cta[aria-current=page]{background:var(--gl);color:var(--k)
 .dd-list a{border-radius:6px;padding:12px 14px;display:grid;gap:2px;justify-items:start}
 .dd-list a small{font-size:12px;font-weight:400;color:var(--mute)}
 .dd-list a:hover{background:#1f1f1f}
-.menu-btn{display:none;margin-inline-start:auto;background:none;border:1.5px solid rgba(255,255,255,.6);color:var(--w);border-radius:999px;font:700 14px Montserrat,sans-serif;padding:0 18px;min-height:44px;cursor:pointer}
+.menu-btn{display:none;margin-inline-start:auto;width:44px;height:44px;padding:0;background:none;border:0;border-radius:50%;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:background .2s}
+.menu-btn span{width:5px;height:5px;border-radius:50%;background:var(--w);transition:background .2s}
+.menu-btn:hover,.menu-btn[aria-expanded=true]{background:rgba(255,255,255,.12)}
+.menu-btn[aria-expanded=true] span{background:var(--g)}
 @media(hover:hover) and (min-width:861px){.dd:hover .dd-list{display:grid}}
 @media(max-width:860px){
-  .menu-btn{display:block}
-  nav{display:none;position:fixed;inset:68px 0 0;background:var(--k);flex-direction:column;align-items:stretch;gap:0;padding:12px clamp(16px,4vw,40px) 32px;overflow-y:auto}
+  .menu-btn{display:flex}
+  /* Telefonda logo ve üç nokta biraz aşağıda: ekranın üstündeki hoparlör/kamera çentiğinden uzak, aynı hizada. */
+  .bar{height:calc(80px + env(safe-area-inset-top,0px));padding-top:calc(14px + env(safe-area-inset-top,0px))}
+  nav{display:none;position:fixed;top:calc(80px + env(safe-area-inset-top,0px));inset-inline-end:clamp(12px,4vw,40px);width:min(300px,calc(100vw - 24px));max-height:calc(100svh - 80px);overflow-y:auto;background:#141414;border:1px solid #2b2b2b;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.6);flex-direction:column;align-items:stretch;gap:0;padding:8px}
   header.open nav{display:flex}
-  nav a,.dd-btn{font-size:18px;padding:16px 4px;border-bottom:1px solid #222;border-radius:0;width:100%}
+  nav a,.dd-btn{font-size:16px;padding:14px;border-radius:8px;width:100%}
+  nav a:hover,.dd-btn:hover{background:#1f1f1f}
   .dd-btn{justify-content:space-between}
-  .dd-list{position:static;width:auto;border:0;box-shadow:none;background:none;padding:0 0 8px 12px}
+  .dd-list{position:static;width:auto;border:0;box-shadow:none;background:none;padding:0 0 6px 10px}
   .dd-btn[aria-expanded=false]+.dd-list{display:none}
-  .dd-list a{font-size:16px;border-bottom:0;padding:12px 4px}
-  nav a.cta{margin:20px 0 0;justify-content:center;border-radius:999px;border:0}
+  .dd-list a{font-size:15px;padding:10px 14px}
+  .dd-list a small{display:none}
+  nav a.cta{margin:8px 0 0;justify-content:center;border-radius:999px}
 }
 
 /* Düğmeler */
