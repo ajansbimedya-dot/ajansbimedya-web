@@ -4,177 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ajans bimedya</title>
-<meta name="claude:search" content="Ajans bimedya'nın tanıtım web sitesi: kurumsal çekim, Meta ve Google reklam yönetimi, içerik üretimi, video kurgu, model ve oyuncu çekimi ile içerik üreticilerine ekipman desteği hizmetlerini kısa tanımlar ve büyük fotoğraflarla anlatır. Siyah, beyaz ve altın renkli, tek sayfalık, telefonda ve bilgisayarda çalışan bir ajans sitesi; menü, hizmet bölümleri, çalışma adımları ekibe katılmak isteyenler için başvuru bölümü ve ad, soyad, telefon ve mesaj alanlı bir iletişim formu içerir.">
+<meta name="claude:search" content="Ajans bimedya ana sayfası: kurumsal çekim, reklam yönetimi, içerik üretimi, video kurgu, model ve oyuncu çekimi ile içerik üreticisi desteği hizmetlerini kartlarla tanıtır. Siyah, beyaz ve altın renkli bir ajans sitesi; Hizmetlerimiz açılır menüsü, çalışma adımları ve Ekibimize Katıl ile İletişim sayfalarına yönlendiren bantlar içerir.">
+<meta name="description" content="Ajans bimedya ana sayfası: kurumsal çekim, reklam yönetimi, içerik üretimi, video kurgu, model ve oyuncu çekimi ile içerik üreticisi desteği hizmetlerini kartlarla tanıtır. Siyah, beyaz ve altın renkli bir ajans sitesi; Hizmetlerimiz açılır menüsü, çalışma adımları ve Ekibimize Katıl ile İletişim sayfalarına yönlendiren bantlar içerir.">
+<link rel="icon" href="img/ikon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--k:#0b0b0b;--w:#fff;--g:#c9a227;--gd:#8c6a1c;--gl:#f8e08e;--mute:#b9b9b9;--mute2:#555}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--k);color:var(--w);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-img{display:block;max-width:100%}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-
-/* Menü */
-header{position:fixed;inset:0 0 auto;z-index:10;transition:background .3s}
-header.on{background:rgba(11,11,11,.92);backdrop-filter:blur(8px)}
-.bar{display:flex;align-items:center;gap:16px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
-.logo img{width:40px;height:40px}
-.logo span{font-size:19px;letter-spacing:.01em}
-.logo b{font-weight:800}
-nav{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:12px 12px;border-radius:999px}
-nav a:hover{color:var(--g)}
-nav a.cta{background:var(--g);color:var(--k);font-weight:700;padding:12px 18px}
-nav a.cta:hover{background:var(--gl);color:var(--k)}
-@media(max-width:760px){nav a:not(.cta){display:none}.logo span{font-size:17px}}
-
-/* Kapak */
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;isolation:isolate}
-.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,11,.55) 0%,rgba(11,11,11,.2) 35%,rgba(11,11,11,.92) 100%)}
-.hero .wrap{padding-block:120px clamp(48px,9vh,96px);width:100%}
-.hero h1{font-size:clamp(34px,6vw,72px);line-height:1.05;font-weight:800;margin:0 0 20px;max-width:15ch}
-.hero p{font-size:clamp(16px,1.6vw,19px);max-width:56ch;margin:0 0 32px;color:#e8e8e8}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
-.btn.g{background:linear-gradient(135deg,var(--gd),var(--gl) 55%,var(--g));color:var(--k)}
-.btn.o{border:1.5px solid rgba(255,255,255,.7)}
-.btn.o:hover{border-color:var(--g);color:var(--g)}
-.chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.22);font-size:14px;font-weight:500;color:#ddd}
-.chips a{text-decoration:none}.chips a:hover{color:var(--g)}
-
-/* Hizmetler */
-.intro{padding:clamp(64px,10vw,120px) 0 clamp(32px,5vw,56px)}
-.intro h2{font-size:clamp(30px,4.2vw,48px);line-height:1.1;font-weight:800;margin:0 0 16px;max-width:20ch}
-.intro p{color:var(--mute);max-width:62ch;margin:0;font-size:17px}
-.svc{padding:clamp(40px,6vw,72px) 0}
-.svc:nth-of-type(even){background:var(--w);color:var(--k)}
-.svc .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.svc:nth-of-type(even) .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
-.svc:nth-of-type(even) .ph{order:2}
-.ph{aspect-ratio:4/3;overflow:hidden;border-radius:6px}
-.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
-.svc:hover .ph img{transform:scale(1.03)}
-.no{font-size:14px;font-weight:700;color:var(--g);margin:0 0 10px}
-.svc:nth-of-type(even) .no{color:var(--gd)}
-.svc h3{font-size:clamp(28px,3.4vw,42px);line-height:1.08;font-weight:800;margin:0 0 16px}
-.svc p.d{font-size:17px;margin:0 0 20px;max-width:52ch}
-.svc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.svc li{font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
-.svc:nth-of-type(even) li{border-color:rgba(0,0,0,.18)}
-@media(max-width:820px){
-  .svc .wrap,.svc:nth-of-type(even) .wrap{grid-template-columns:minmax(0,1fr)}
-  .svc:nth-of-type(even) .ph{order:0}
-  .ph{aspect-ratio:16/11}
-}
-
-.sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
-.sub>div{border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:18px}
-.svc:nth-of-type(even) .sub>div{border-color:rgba(0,0,0,.15)}
-.sub b{display:block;font-size:17px;font-weight:800;color:var(--g)}
-.svc:nth-of-type(even) .sub b{color:var(--gd)}
-.sub small{display:block;font-size:13px;opacity:.75;margin-bottom:10px}
-.sub ol{margin:0;padding-inline-start:18px;font-size:14px;line-height:1.5}
-.sub ol li{border:0;padding:3px 0;border-radius:0}
-@media(max-width:520px){.sub{grid-template-columns:minmax(0,1fr)}}
-
-/* Adımlar */
-.steps{padding:clamp(64px,10vw,120px) 0;background:linear-gradient(135deg,#6e5212,#b08a1a 50%,#e2c25e);color:var(--k)}
-.steps h2{font-size:clamp(30px,4.2vw,48px);line-height:1.1;font-weight:800;margin:0 0 40px;max-width:18ch}
-.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.st div{background:var(--k);color:var(--w);border-radius:6px;padding:28px 24px}
-.st b{display:block;font-size:20px;margin:0 0 8px}
-.st span{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--g);color:var(--k);font-weight:800;margin-bottom:18px}
-.st p{margin:0;color:var(--mute);font-size:15px}
-@media(max-width:900px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.st{grid-template-columns:minmax(0,1fr)}}
-
-/* Ekip */
-.ekip{background:var(--w);color:var(--k);padding:clamp(64px,10vw,120px) 0}
-.eh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 56px;align-items:end;margin-bottom:40px}
-.eh h2{font-size:clamp(30px,4.2vw,48px);line-height:1.1;font-weight:800;margin:0}
-.eh p{margin:0;font-size:17px;color:#333;max-width:60ch}
-.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.roles div{border:1px solid rgba(0,0,0,.14);border-radius:6px;padding:24px}
-.roles b{display:block;font-size:19px;font-weight:800;margin-bottom:8px}
-.roles b::before{content:"";display:block;width:28px;height:28px;border-radius:50%;margin-bottom:16px;background:linear-gradient(135deg,var(--gd),var(--gl) 55%,var(--g))}
-.roles p{margin:0;font-size:15px;color:#444}
-.bf{margin-top:40px;background:#f4f4f2;border:0;border-radius:6px;padding:clamp(18px,3.5vw,36px);gap:16px}
-.bf h3{margin:0;font-size:24px;font-weight:800}
-.bf i{font-style:normal;font-weight:400;color:#666}
-.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.bf input:not([type=checkbox]),.bf select,.bf textarea{background:#fff;color:#111;border-color:#c8c8c8}
-.bf input::placeholder,.bf textarea::placeholder{color:#999}
-.bf select option{background:#fff}
-fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
-legend{font-size:14px;font-weight:600;margin-bottom:8px;padding:0}
-label.cb{display:flex;align-items:center;gap:10px;font-weight:500;min-height:44px;padding:0 14px;background:#fff;border:1px solid #c8c8c8;border-radius:999px;cursor:pointer}
-label.cb:has(input:checked){border-color:var(--gd);background:#fbf4dc}
-.bf > label.cb{border-radius:6px;padding:10px 14px;align-items:flex-start}
-input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:var(--gd)}
-fieldset.bad legend,label.cb.bad{color:#c0392b}
-.bf .bad{border-color:#c0392b}
-details{font-size:14px;color:#444}
-summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-details p{margin:0 0 8px}
-.bf .err{color:#c0392b}
-.bf .ok{color:#6e5212}
-.bf .btn{justify-self:start;border:0;cursor:pointer;font-family:inherit}
-@media(max-width:700px){.r3{grid-template-columns:minmax(0,1fr)}}
-.ea{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
-.ea p{margin:0;font-size:14px;color:#555;max-width:62ch}
-.btn.k{background:var(--k);color:var(--w)}
-.btn.k:hover{background:#2a2a2a}
-@media(max-width:900px){.eh{grid-template-columns:minmax(0,1fr)}.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.roles{grid-template-columns:minmax(0,1fr)}}
-
-/* İletişim */
-.ct{position:relative;padding:clamp(72px,12vw,140px) 0;isolation:isolate}
-.ct img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.ct::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(11,11,11,.8)}
-.ct h2{font-size:clamp(30px,4.6vw,54px);line-height:1.08;font-weight:800;margin:0 0 16px;max-width:18ch}
-.ct p{color:#ddd;max-width:54ch;margin:0 0 32px;font-size:17px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px}
-.cards a{display:block;text-decoration:none;padding:24px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);min-height:44px}
-.cards a:hover{border-color:var(--g)}
-.cards small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
-.cards strong{font-size:clamp(20px,2.4vw,26px);font-weight:800;color:var(--g)}
-.cg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
-.cg .cards{grid-template-columns:minmax(0,1fr)}
-form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
-.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:grid;gap:6px;font-size:14px;font-weight:600}
-input,select,textarea{font:inherit;font-size:16px;font-weight:400;color:var(--w);background:rgba(11,11,11,.75);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:12px 14px;min-height:48px;width:100%}
-textarea{resize:vertical}
-select option{background:var(--k)}
-input::placeholder,textarea::placeholder{color:#888}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--g);outline-offset:1px;border-color:var(--g)}
-.bad{border-color:#ff6b6b}
-.send{justify-self:start;min-width:160px;justify-content:center;font-size:16px}
-.err{margin:0;color:#ff8a8a;font-size:14px;min-height:0}
-.err:empty,.ok:empty{display:none}
-.ok{margin:0;color:var(--gl);font-weight:600}
-.note{margin:0;font-size:13px;color:var(--mute)}
-@media(max-width:900px){.cg{grid-template-columns:minmax(0,1fr)}.cg .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.cards,.cg .cards,.r2{grid-template-columns:minmax(0,1fr)}}
-
-footer{padding:32px 0 40px;font-size:13px;color:#8d8d8d;border-top:1px solid #222}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
-footer a{color:#aaa}
-a:focus-visible{outline:2px solid var(--g);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ph img{transition:none}.svc:hover .ph img{transform:none}}
-</style>
+<link rel="stylesheet" href="site.css">
 <script>
-/* https'e geçiş: sertifika geçerliyse http ziyaretçisini https'e taşır; değilse sayfa olduğu gibi kalır. */
+/* https'e geçiş: sertifika geçerliyse http ziyaretçisini https'e taşır. */
 if (location.protocol === 'http:' && /(^|\.)ajansbimedya\.com$/.test(location.hostname)) {
   fetch('https://ajansbimedya.com/CNAME', {mode:'no-cors', cache:'no-store'})
     .then(() => location.replace('https://ajansbimedya.com' + location.pathname + location.search + location.hash))
     .catch(() => {});
+}
+</script><script>
+{
+  const q = new URLSearchParams(location.search), h = location.hash.slice(1);
+  const svc = ["kurumsal-cekim","reklam-yonetimi","icerik-uretimi","video-kurgu","model-oyuncu","uretici-destegi"];
+  if (h === 'ekip' || q.has('basvuru')) location.replace('ekibimize-katil.html' + location.search);
+  else if (h === 'iletisim') location.replace('iletisim.html');
+  else if (svc.includes(h)) location.replace(h + '.html');
 }
 </script>
 </head>
@@ -182,50 +32,55 @@ if (location.protocol === 'http:' && /(^|\.)ajansbimedya\.com$/.test(location.ho
 
 <header id="top">
   <div class="wrap bar">
-    <a class="logo" href="#kapak" aria-label="Ajans bimedya ana sayfa"><img src="img/ikon.png" alt=""><span>Ajans <b>bimedya</b></span></a>
-    <nav aria-label="Ana menü">
-      <a href="#kurumsal-cekim">Kurumsal Çekim</a>
-      <a href="#reklam-yonetimi">Reklam</a>
-      <a href="#icerik-uretimi">İçerik</a>
-      <a href="#video-kurgu">Kurgu</a>
-      <a href="#model-oyuncu">Model ve Oyuncu</a>
-      <a href="#uretici-destegi">Üretici Desteği</a>
-      <a href="#ekip">Ekibimize Katıl</a>
-      <a class="cta" href="#iletisim">İletişim</a>
+    <a class="logo" href="index.html" aria-label="Ajans bimedya ana sayfa"><img src="img/ikon.png" alt=""><span>Ajans <b>bimedya</b></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+    <nav id="ana-menu" aria-label="Ana menü">
+      <a href="index.html" aria-current="page">Ana Sayfa</a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="hizmet-listesi">Hizmetlerimiz</button>
+        <div class="dd-list" id="hizmet-listesi">
+          <a href="kurumsal-cekim.html">Kurumsal Çekim<small>Tanıtım filmi, ürün, mekân ve drone çekimi.</small></a>
+          <a href="reklam-yonetimi.html">Reklam Yönetimi<small>Meta ve Google reklamları, günlük bütçe takibi.</small></a>
+          <a href="icerik-uretimi.html">İçerik Üretimi<small>Aylık plan, Reels, gönderi ve story.</small></a>
+          <a href="video-kurgu.html">Video Kurgu<small>Dikey ve yatay, yayına hazır kurgu.</small></a>
+          <a href="model-oyuncu.html">Model ve Oyuncu Çekimi<small>Portföy fotoğrafı ve tanıtım videosu.</small></a>
+          <a href="uretici-destegi.html">İçerik Üreticisi Desteği<small>Ekipman, mekân ve çekim desteği.</small></a>
+        </div>
+      </div>
+      <a href="ekibimize-katil.html">Ekibimize Katıl</a>
+      <a class="cta" href="iletisim.html">İletişim</a>
     </nav>
   </div>
 </header>
 
-<section class="hero" id="kapak">
+<section class="hero">
   <img src="img/kapak.jpg" srcset="img/kapak-k.jpg 1600w, img/kapak.jpg 3840w" sizes="100vw" alt="Geniş bir çekim alanında kamera, ışık ve ekip">
   <div class="wrap">
     <h1>Çekimden yayına, sosyal medyanız tek ekipte.</h1>
     <p>Kameranın arkasında da, reklam panelinin başında da biz varız. İşletmenizi çekiyor, kurguluyor, yayınlıyor ve doğru kitleye ulaştırıyoruz.</p>
     <div class="btns">
       <a class="btn g" href="#hizmetler">Hizmetlerimiz</a>
-      <a class="btn o" href="#iletisim">Bizimle görüşün</a>
-    </div>
-    <div class="chips">
-      <a href="#kurumsal-cekim">Kurumsal Çekim</a>
-      <a href="#reklam-yonetimi">Reklam Yönetimi</a>
-      <a href="#icerik-uretimi">İçerik Üretimi</a>
-      <a href="#video-kurgu">Video Kurgu</a>
-      <a href="#model-oyuncu">Model ve Oyuncu Çekimi</a>
-      <a href="#uretici-destegi">İçerik Üreticisi Desteği</a>
+      <a class="btn o" href="iletisim.html">Bizimle görüşün</a>
     </div>
   </div>
 </section>
 
-<section class="intro" id="hizmetler">
+<section class="sec" id="hizmetler">
   <div class="wrap">
     <h2>Ne yapıyoruz?</h2>
-    <p>Altı ana hizmetle markanızın görüntüsünü, sesini ve görünürlüğünü üstleniyoruz. İster tek bir çekim, ister her ay düzenli içerik: ihtiyacınıza göre birlikte planlıyoruz.</p>
+    <p class="lead">Altı ana hizmetle markanızın görüntüsünü, sesini ve görünürlüğünü üstleniyoruz. İster tek bir çekim, ister her ay düzenli içerik: ihtiyacınıza göre birlikte planlıyoruz.</p>
+    <div class="grid">
+<a class="card" href="kurumsal-cekim.html"><div class="im"><img src="img/kurumsal-k.jpg" alt="Stüdyoda profesyonel video kamerasıyla çekim yapan operatör" loading="lazy"></div><div><b>Kurumsal Çekim</b><p>Tanıtım filmi, ürün, mekân ve drone çekimi.</p><span>İncele →</span></div></a>
+<a class="card" href="reklam-yonetimi.html"><div class="im"><img src="img/reklam-k.jpg" alt="Bir elde akıllı telefon, arkada dizüstü bilgisayarda sosyal medya ekranı" loading="lazy"></div><div><b>Reklam Yönetimi</b><p>Meta ve Google reklamları, günlük bütçe takibi.</p><span>İncele →</span></div></a>
+<a class="card" href="icerik-uretimi.html"><div class="im"><img src="img/icerik-k.jpg" alt="Bir odada elinde kamerayla çekim yapan içerik üreticisi" loading="lazy"></div><div><b>İçerik Üretimi</b><p>Aylık plan, Reels, gönderi ve story.</p><span>İncele →</span></div></a>
+<a class="card" href="video-kurgu.html"><div class="im"><img src="img/kurgu-k.jpg" alt="Ekranda video kurgu programı ve zaman çizelgesi" loading="lazy"></div><div><b>Video Kurgu</b><p>Dikey ve yatay, yayına hazır kurgu.</p><span>İncele →</span></div></a>
+<a class="card" href="model-oyuncu.html"><div class="im"><img src="img/model-k.jpg" alt="Stüdyoda fotoğrafçının karşısında poz veren model" loading="lazy"></div><div><b>Model ve Oyuncu Çekimi</b><p>Portföy fotoğrafı ve tanıtım videosu.</p><span>İncele →</span></div></a>
+<a class="card" href="uretici-destegi.html"><div class="im"><img src="img/studyo-k.jpg" alt="Karanlık odada tripod üzerinde kamera ve ışık düzeneği" loading="lazy"></div><div><b>İçerik Üreticisi Desteği</b><p>Ekipman, mekân ve çekim desteği.</p><span>İncele →</span></div></a>
+    </div>
   </div>
 </section>
 
-<div id="list"></div>
-
-<section class="steps" id="nasil">
+<section class="steps">
   <div class="wrap">
     <h2>Nasıl çalışıyoruz?</h2>
     <div class="st">
@@ -237,234 +92,25 @@ if (location.protocol === 'http:' && /(^|\.)ajansbimedya\.com$/.test(location.ho
   </div>
 </section>
 
-<section class="ekip" id="ekip">
-  <div class="wrap">
-    <div class="eh">
-      <h2>Ekibimize katılın.</h2>
-      <p>Çekimlerimizde birlikte çalışacağımız kişileri arıyoruz. Çalışma proje bazlıdır: sabit mesai yok, çekim olduğunda birlikte üretiyoruz. Deneyimin yoksa da başvurabilirsin. Aşağıdaki formu doldurman birkaç dakika sürer.</p>
-    </div>
-    <div class="roles">
-      <div><b>Kamera önü sunucu</b><p>Tanıtım ve sosyal medya videolarında kameraya rahat konuşan, enerjisi yüksek yüzler.</p></div>
-      <div><b>Kameraman / çekim asistanı</b><p>Çekim günlerinde kamera, ışık ve sesle ekibe destek olacak kişiler.</p></div>
-      <div><b>Video kurgucu</b><p>Ham görüntüyü Reels ve tanıtım videosuna çeviren, ritim duygusu güçlü kurgucular.</p></div>
-      <div><b>Model / oyuncu</b><p>Müşteri çekimlerimizde ve reklam videolarında rol alacak model ve oyuncular.</p></div>
-    </div>
-    <form id="bf" class="bf" novalidate>
-      <h3>Başvuru formu</h3>
-      <div class="r2">
-        <label>Adın<input id="b-ad" name="ad" autocomplete="given-name" required></label>
-        <label>Soyadın<input id="b-soyad" name="soyad" autocomplete="family-name" required></label>
-      </div>
-      <div class="r2">
-        <label>Telefon numaran<input id="b-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required></label>
-        <label>E-posta adresin <i>(isteğe bağlı)</i><input id="b-eposta" name="eposta" type="email" autocomplete="email"></label>
-      </div>
-      <fieldset id="b-rol"><legend>Hangi alanda yer almak istiyorsun? <i>(birden fazla seçebilirsin)</i></legend>
-        <label class="cb"><input type="checkbox" id="b-rol1" value="Kamera önü sunucu">Kamera önü sunucu</label>
-        <label class="cb"><input type="checkbox" id="b-rol2" value="Kameraman / çekim asistanı">Kameraman / çekim asistanı</label>
-        <label class="cb"><input type="checkbox" id="b-rol3" value="Video kurgucu">Video kurgucu</label>
-        <label class="cb"><input type="checkbox" id="b-rol4" value="Model / oyuncu">Model / oyuncu</label>
-      </fieldset>
-      <div class="r3">
-        <label>Nerede oturuyorsun?<select id="b-ilce" name="ilce"><option value="">Seç</option><option>Darıca</option><option>Gebze</option><option>Çayırova</option><option>Diğer</option></select></label>
-        <label>Yaşın<input id="b-yas" name="yas" inputmode="numeric" required></label>
-        <label>Deneyimin<select id="b-deneyim" name="deneyim"><option value="">Seç</option><option value="Evet, profesyonel olarak çalıştım">Profesyonel olarak çalıştım</option><option value="Evet, kendi sosyal medyamda ya da hobi olarak">Kendi sosyal medyamda ya da hobi olarak</option><option value="Hayır, ama öğrenmek ve denemek istiyorum">Deneyimim yok, öğrenmek istiyorum</option></select></label>
-      </div>
-      <div class="r2">
-        <label>Instagram, YouTube ya da TikTok adın <i>(isteğe bağlı)</i><input id="b-sosyal" name="sosyal"></label>
-        <label>Örnek çalışma bağlantıların <i>(isteğe bağlı)</i><input id="b-ornek" name="ornek" placeholder="Instagram, YouTube, Drive bağlantısı"></label>
-      </div>
-      <fieldset id="b-ekipman"><legend>Kendi ekipmanın var mı? <i>(isteğe bağlı)</i></legend>
-        <label class="cb"><input type="checkbox" id="b-ek1" value="Kamera">Kamera</label>
-        <label class="cb"><input type="checkbox" id="b-ek2" value="Işık">Işık</label>
-        <label class="cb"><input type="checkbox" id="b-ek3" value="Mikrofon">Mikrofon</label>
-        <label class="cb"><input type="checkbox" id="b-ek4" value="Kurgu yapabileceğim bilgisayar">Kurgu bilgisayarı</label>
-      </fieldset>
-      <fieldset id="b-zaman"><legend>Genelde hangi zamanlarda uygunsun?</legend>
-        <label class="cb"><input type="checkbox" id="b-z1" value="Hafta içi gündüz">Hafta içi gündüz</label>
-        <label class="cb"><input type="checkbox" id="b-z2" value="Hafta içi akşam">Hafta içi akşam</label>
-        <label class="cb"><input type="checkbox" id="b-z3" value="Hafta sonu">Hafta sonu</label>
-      </fieldset>
-      <label>Kendini birkaç cümleyle anlat: neden bizimle çalışmak istiyorsun?<textarea id="b-anlat" name="anlat" rows="4" required></textarea></label>
-      <details><summary>Kişisel verilerinle ilgili aydınlatma metni</summary>
-        <p>Ajans bimedya 360° Digital &amp; Creative ("Ajans bimedya") olarak bu formda paylaştığın ad soyad, telefon numarası, e-posta adresi, sosyal medya kullanıcı adı, yaş, oturduğun ilçe, örnek çalışma bağlantıları ve başvuru yanıtlarını yalnızca ekip başvurunu değerlendirmek ve seninle iletişime geçmek için kullanırız. Bilgilerin üçüncü kişilerle paylaşılmaz; başvurun Google hizmetlerinde saklanır ve ajansın e-posta adresine bildirilir. Başvuru süreci bittikten sonra bilgilerin en fazla 1 yıl saklanır, ardından silinir. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki haklarını kullanmak için 0540 226 01 23 numaralı telefondan bize ulaşabilirsin.</p>
-      </details>
-      <label class="cb"><input type="checkbox" id="b-onay">Aydınlatma metnini okudum; bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.</label>
-      <p class="err" id="b-err" role="alert"></p>
-      <button class="btn k" id="b-gonder" type="submit">Başvurumu gönder</button>
-      <p class="ok" id="b-ok" role="status"></p>
-    </form>
-  </div>
-</section>
-
-<section class="ct" id="iletisim">
-  <img src="img/studyo-k.jpg" alt="" loading="lazy">
-  <div class="wrap">
-    <h2>Bir sonraki çekim sizin olsun.</h2>
-    <p>Kısa bir görüşmeyle işletmenize uygun yolu birlikte çizelim. Formu doldurun, size dönelim.</p>
-    <div class="cg">
-    <form id="form" novalidate>
-      <div class="r2">
-        <label>Adınız<input id="ad" name="ad" autocomplete="given-name" required></label>
-        <label>Soyadınız<input id="soyad" name="soyad" autocomplete="family-name" required></label>
-      </div>
-      <div class="r2">
-        <label>Telefonunuz<input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required></label>
-        <label>Konu<select id="konu" name="konu">
-          <option>Genel bilgi</option><option>Kurumsal Çekim</option><option>Reklam Yönetimi</option><option>İçerik Üretimi</option><option>Video Kurgu</option><option>Model ve Oyuncu Çekimi</option><option>İçerik Üreticisi Desteği</option>
-        </select></label>
-      </div>
-      <label>Mesajınız<textarea id="mesaj" name="mesaj" rows="5" required placeholder="Kısaca ne istediğinizi yazın"></textarea></label>
-      <p class="err" id="err" role="alert"></p>
-      <a class="btn g send" id="gonder" href="#iletisim" target="_blank" rel="noopener">Gönder</a>
-      <p class="note">Gönder'e bastığınızda mesajınız WhatsApp'ta hazır açılır; tek dokunuşla bize ulaşır.</p>
-      <p class="ok" id="ok" role="status"></p>
-    </form>
-    <div class="cards">
-      <a href="tel:+905402260123"><small>Telefon</small><strong>0540 226 01 23</strong></a>
-      <a href="https://www.instagram.com/ajansbimedya/" target="_blank" rel="noopener"><small>Instagram</small><strong>@ajansbimedya</strong></a>
-    </div>
-    </div>
-  </div>
+<section class="duo">
+  <a class="w" href="ekibimize-katil.html"><img src="img/model-k.jpg" alt="" loading="lazy"><h2>Ekibimize katılın.</h2><p>Sunucu, kameraman, kurgucu, model ve oyuncu arıyoruz. Proje bazlı çalışma, deneyimsiz de başvurabilirsin.</p><span class="btn k">Başvuru sayfası</span></a>
+  <a href="iletisim.html"><img src="img/studyo-k.jpg" alt="" loading="lazy"><h2>Bir sonraki çekim sizin olsun.</h2><p>Kısa bir görüşmeyle işletmenize uygun yolu birlikte çizelim.</p><span class="btn g">İletişime geçin</span></a>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Ajans bimedya</span>
-    <span>Fotoğraflar: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (Jakob Owens, Cemrecan Yurtman, SumUp, Alexander Mass, Sanjeev Nagaraj, Vitaly Gariev, Anthony Lim)</span>
+    <div class="fg">
+      <div><b>Ajans bimedya</b><p>Çekimden yayına, sosyal medyanız tek ekipte.</p><p>ajansbimedya.com</p></div>
+      <div><b>Hizmetlerimiz</b><a href="kurumsal-cekim.html">Kurumsal Çekim</a><a href="reklam-yonetimi.html">Reklam Yönetimi</a><a href="icerik-uretimi.html">İçerik Üretimi</a></div>
+      <div><b>&nbsp;</b><a href="video-kurgu.html">Video Kurgu</a><a href="model-oyuncu.html">Model ve Oyuncu Çekimi</a><a href="uretici-destegi.html">İçerik Üreticisi Desteği</a></div>
+      <div><b>Bize ulaşın</b><a href="iletisim.html">İletişim formu</a><a href="tel:+905402260123">0540 226 01 23</a><a href="https://www.instagram.com/ajansbimedya/" target="_blank" rel="noopener">@ajansbimedya</a><a href="ekibimize-katil.html">Ekibimize katıl</a></div>
+    </div>
+    <p class="credit">© 2026 Ajans bimedya · Fotoğraflar: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (Jakob Owens, Cemrecan Yurtman, SumUp, Alexander Mass, Sanjeev Nagaraj, Vitaly Gariev, Anthony Lim)</p>
   </div>
 </footer>
 
-<script>
-{
-  const svcs = [
-    {id:'kurumsal-cekim', img:'kurumsal', t:'Kurumsal Çekim',
-     d:'Firmanızı, ekibinizi, üretiminizi ve mekânınızı profesyonel kamera, ışık ve drone ile çekiyoruz. Tanıtım filminden ürün çekimine, etkinlikten röportaja kadar markanızı en iyi hâliyle gösteriyoruz.',
-     tags:['Tanıtım filmi','Ürün ve mekân çekimi','Drone çekimi','Etkinlik ve röportaj'],
-     alt:'Stüdyoda profesyonel video kamerasıyla çekim yapan operatör'},
-    {id:'reklam-yonetimi', img:'reklam', t:'Reklam Yönetimi',
-     d:'Reklamlarınızı doğru kitleye, doğru bölgeye ve belirlediğiniz günlük bütçeye göre kuruyoruz. Kampanyaları her gün izliyor, sonuçları anlaşılır raporlarla paylaşıyoruz.',
-     tags:['Meta Reklam Yönetimi','Google Ads','Günlük bütçe takibi','Kampanya kurulumu','Aylık rapor'],
-     alt:'Bir elde akıllı telefon, arkada dizüstü bilgisayarda sosyal medya ekranı'},
-    {id:'icerik-uretimi', img:'icerik', t:'İçerik Üretimi',
-     d:'Aylık içerik planından çekime, kapaktan açıklama metnine kadar Reels, gönderi ve story içeriklerinizi biz hazırlıyoruz. Siz işinize odaklanın, hesabınız düzenli ve canlı kalsın.',
-     tags:['Aylık içerik planı','Reels','Gönderi ve story','Açıklama metni ve kapak'],
-     alt:'Bir odada elinde kamerayla çekim yapan içerik üreticisi'},
-    {id:'video-kurgu', img:'kurgu', t:'Video Kurgu',
-     d:'Ham görüntüyü akıcı, sesi dengeli, yazısı okunaklı bir videoya çeviriyoruz. Dikey ve yatay formatta, telifsiz ve lisanslı müzikle, yayına hazır teslim ediyoruz.',
-     tags:['Dikey ve yatay format','Altyazı ve yazı','Lisanslı müzik','Renk ve ses düzenleme'],
-     alt:'Ekranda video kurgu programı ve zaman çizelgesi'},
-    {id:'model-oyuncu', img:'model', t:'Model ve Oyuncu Çekimi',
-     d:'Model, manken ya da oyuncu olmak isteyenler için ajans başvurularında ve seçmelerde kullanılacak fotoğraf ve tanıtım videosu çekiyoruz. Işığı, pozu ve kurguyu sizi en iyi gösterecek şekilde planlıyoruz.',
-     tags:['Portföy fotoğraf çekimi','Yüz ve boy fotoğrafları','Oyunculuk tanıtım videosu','Stüdyo ve dış mekân'],
-     alt:'Stüdyoda fotoğrafçının karşısında poz veren model'},
-    {id:'uretici-destegi', img:'studyo', t:'İçerik Üreticisi Desteği',
-     d:'Instagram, TikTok ve YouTube\'da içerik üretenlere kamera, ışık, ses ekipmanı ve çekim imkânı sağlıyoruz. Fikir üretiminden çekim yapacağınız mekâna kadar tüm destek tarafımızca sağlanıyor.',
-     tags:['Instagram','TikTok','YouTube','Fikir üretimi','Kamera, ışık ve ses','Mekân desteği','Çekim ve kurgu desteği'],
-     alt:'Karanlık odada tripod üzerinde kamera ve ışık düzeneği'}
-  ];
-  document.getElementById('list').outerHTML = svcs.map((s,i)=>`
-<section class="svc" id="${s.id}">
-  <div class="wrap">
-    <div class="ph"><img src="img/${s.img}-k.jpg" srcset="img/${s.img}-k.jpg 1600w, img/${s.img}.jpg 3840w" sizes="(max-width:820px) 100vw, 60vw" alt="${s.alt}" loading="lazy"></div>
-    <div>
-      <p class="no">Hizmet ${i+1} / ${svcs.length}</p>
-      <h3>${s.t}</h3>
-      <p class="d">${s.d}</p>${s.sub?'<div class="sub">'+s.sub.map(b=>'<div><b>'+b.h+'</b><small>'+b.p+'</small><ol>'+b.items.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>').join('')+'</div>':''}
-      <ul>${s.tags.map(t=>`<li>${t}</li>`).join('')}</ul>
-    </div>
-  </div>
-</section>`).join('');
+<script src="site.js"></script>
 
-  const h = document.getElementById('top');
-  const onScroll = () => h.classList.toggle('on', scrollY > 40);
-  addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
 
-  const $ = i => document.getElementById(i);
-  const req = ['ad','soyad','tel','mesaj'];
-  const metin = () => 'Merhaba, web sitenizden yazıyorum.\n\nAd Soyad: '+$('ad').value.trim()+' '+$('soyad').value.trim()+'\nTelefon: '+$('tel').value.trim()+'\nKonu: '+$('konu').value+'\n\n'+$('mesaj').value.trim();
-  const link = () => { $('gonder').href = 'https://wa.me/905402260123?text=' + encodeURIComponent(metin()); };
-  $('form').addEventListener('input', e => { e.target.classList.remove('bad'); link(); });
-  $('form').addEventListener('submit', e => e.preventDefault());
-  $('gonder').addEventListener('click', e => {
-    const eksik = req.filter(i => !$(i).value.trim());
-    const telOk = $('tel').value.replace(/\D/g,'').length >= 10;
-    req.forEach(i => $(i).classList.toggle('bad', eksik.includes(i)));
-    if (!eksik.length && !telOk) $('tel').classList.add('bad');
-    if (eksik.length || !telOk) {
-      e.preventDefault();
-      $('err').textContent = eksik.length ? 'Lütfen işaretli alanları doldurun.' : 'Lütfen telefon numaranızı eksiksiz yazın.';
-      $('ok').textContent = '';
-      $(eksik[0] || 'tel').focus();
-      return;
-    }
-    link();
-    $('err').textContent = '';
-    $('ok').textContent = 'Mesajınız WhatsApp\'ta açıldı. Göndermek için orada gönder tuşuna basın.';
-  });
-  link();
-
-  // Ekip başvuru formu: Google Formlar'a arka planda gönderilir (form 15pRwT…, yanıtlar Google'da, e-posta bildirimi Google'dan).
-  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdD0viP69IFd3RaAtFhxHiDq9-0w-0s9lUBim4s3DVT6NxIEQ/formResponse';
-  const bf = $('bf');
-  const secili = id => [...document.querySelectorAll('#'+id+' input:checked')].map(x => x.value);
-  // Reklamdan gelen (ör. ?basvuru=sunucu&utm_source=instagram&utm_campaign=sunucu-ilani): rol hazır seçili, kaynak başvuruya yazılır.
-  const q = new URLSearchParams(location.search);
-  const ROL = {sunucu:'b-rol1', kameraman:'b-rol2', kurgucu:'b-rol3', model:'b-rol4'}[q.get('basvuru')];
-  if (ROL) $(ROL).checked = true;
-  const KAYNAK = q.get('utm_campaign') ? [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join(' / ') : (q.get('basvuru') ? 'bağlantı: ' + q.get('basvuru') : 'Site');
-  bf.addEventListener('input', e => { e.target.classList.remove('bad'); e.target.closest('fieldset,label.cb')?.classList.remove('bad'); });
-  bf.addEventListener('submit', async e => {
-    e.preventDefault();
-    const zorunlu = ['b-ad','b-soyad','b-tel','b-ilce','b-yas','b-deneyim','b-anlat'];
-    const eksik = zorunlu.filter(i => !$(i).value.trim());
-    if ($('b-tel').value.replace(/\D/g,'').length < 10 && !eksik.includes('b-tel')) eksik.push('b-tel');
-    zorunlu.forEach(i => $(i).classList.toggle('bad', eksik.includes(i)));
-    const rolYok = !secili('b-rol').length, zamanYok = !secili('b-zaman').length, onayYok = !$('b-onay').checked;
-    $('b-rol').classList.toggle('bad', rolYok);
-    $('b-zaman').classList.toggle('bad', zamanYok);
-    $('b-onay').closest('label').classList.toggle('bad', onayYok);
-    $('b-ok').textContent = '';
-    if (eksik.length || rolYok || zamanYok || onayYok) {
-      $('b-err').textContent = onayYok && !eksik.length && !rolYok && !zamanYok ? 'Lütfen aydınlatma metnini onayla.' : 'Lütfen kırmızı işaretli alanları doldur.';
-      (eksik[0] ? $(eksik[0]) : rolYok ? $('b-rol1') : zamanYok ? $('b-z1') : $('b-onay')).focus();
-      return;
-    }
-    $('b-err').textContent = '';
-    // Google Form'a arka planda gönderilir; ziyaretçi sitede kalır.
-    const E = {ad:1947521796, tel:135065653, eposta:821023730, rol:1214272699, ilce:2110183996, yas:1909330205, deneyim:708229891, sosyal:414913636, ornek:2035850248, ekipman:610532354, zaman:574836035, anlat:1205702029, onay:563049452, kaynak:2086449824};
-    const p = new URLSearchParams();
-    const ekle = (k, v) => { if (v) p.append('entry.' + E[k], v); };
-    ekle('ad', $('b-ad').value.trim() + ' ' + $('b-soyad').value.trim());
-    ekle('tel', $('b-tel').value.trim());
-    ekle('eposta', $('b-eposta').value.trim());
-    secili('b-rol').forEach(v => ekle('rol', v));
-    if ($('b-ilce').value === 'Diğer') { ekle('ilce', '__other_option__'); p.append('entry.' + E.ilce + '.other_option_response', 'Diğer'); }
-    else ekle('ilce', $('b-ilce').value);
-    ekle('yas', $('b-yas').value.trim());
-    ekle('deneyim', $('b-deneyim').value);
-    ekle('sosyal', $('b-sosyal').value.trim());
-    ekle('ornek', $('b-ornek').value.trim());
-    secili('b-ekipman').forEach(v => ekle('ekipman', v));
-    secili('b-zaman').forEach(v => ekle('zaman', v));
-    ekle('anlat', $('b-anlat').value.trim());
-    ekle('kaynak', KAYNAK);
-    ekle('onay', 'Aydınlatma metnini okudum; bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.');
-    const btn = $('b-gonder');
-    if (/claude/i.test(location.hostname)) { $('b-err').textContent = 'Bu önizlemede gönderim kapalı. Gerçek sitede (ajansbimedya.com) çalışır.'; return; }
-    btn.disabled = true; btn.textContent = 'Gönderiliyor…';
-    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 20000);
-    try {
-      await fetch(FORM, {method:'POST', mode:'no-cors', body:p, signal:ac.signal});
-      bf.reset(); if (ROL) $(ROL).checked = true;
-      $('b-ok').textContent = 'Başvurun bize ulaştı, teşekkürler! Başvuruları tek tek inceliyoruz; uygun bulursak seninle telefondan iletişime geçeceğiz.';
-    } catch (err) {
-      $('b-err').textContent = 'Başvurun şu an gönderilemedi. Lütfen biraz sonra yeniden dene ya da 0540 226 01 23 numarasından bize ulaş.';
-    } finally { clearTimeout(t); btn.disabled = false; btn.textContent = 'Başvurumu gönder'; }
-  });
-}
-</script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

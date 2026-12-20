@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekibimize Katıl | Ajans bimedya</title>
+<meta name="claude:search" content="Ajans bimedya ekip başvuru sayfası: kamera önü sunucu, kameraman, video kurgucu, model ve oyuncu olarak çalışmak isteyenler için ayrı bir başvuru formu. Ad, telefon, alan, adres (ülke, il, ilçe, mahalle, açık adres), yaş, deneyim ve uygun zaman sorulur; beyaz zeminli, altın vurgulu form.">
+<meta name="description" content="Ajans bimedya ekip başvuru sayfası: kamera önü sunucu, kameraman, video kurgucu, model ve oyuncu olarak çalışmak isteyenler için ayrı bir başvuru formu. Ad, telefon, alan, adres (ülke, il, ilçe, mahalle, açık adres), yaş, deneyim ve uygun zaman sorulur; beyaz zeminli, altın vurgulu form.">
+<link rel="icon" href="img/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>
+/* https'e geçiş: sertifika geçerliyse http ziyaretçisini https'e taşır. */
+if (location.protocol === 'http:' && /(^|\.)ajansbimedya\.com$/.test(location.hostname)) {
+  fetch('https://ajansbimedya.com/CNAME', {mode:'no-cors', cache:'no-store'})
+    .then(() => location.replace('https://ajansbimedya.com' + location.pathname + location.search + location.hash))
+    .catch(() => {});
+}
+</script>
+</head>
+<body class="solid">
+
+<header id="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="Ajans bimedya ana sayfa"><img src="img/ikon.png" alt=""><span>Ajans <b>bimedya</b></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+    <nav id="ana-menu" aria-label="Ana menü">
+      <a href="index.html">Ana Sayfa</a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="hizmet-listesi">Hizmetlerimiz</button>
+        <div class="dd-list" id="hizmet-listesi">
+          <a href="kurumsal-cekim.html">Kurumsal Çekim<small>Tanıtım filmi, ürün, mekân ve drone çekimi.</small></a>
+          <a href="reklam-yonetimi.html">Reklam Yönetimi<small>Meta ve Google reklamları, günlük bütçe takibi.</small></a>
+          <a href="icerik-uretimi.html">İçerik Üretimi<small>Aylık plan, Reels, gönderi ve story.</small></a>
+          <a href="video-kurgu.html">Video Kurgu<small>Dikey ve yatay, yayına hazır kurgu.</small></a>
+          <a href="model-oyuncu.html">Model ve Oyuncu Çekimi<small>Portföy fotoğrafı ve tanıtım videosu.</small></a>
+          <a href="uretici-destegi.html">İçerik Üreticisi Desteği<small>Ekipman, mekân ve çekim desteği.</small></a>
+        </div>
+      </div>
+      <a href="ekibimize-katil.html" aria-current="page">Ekibimize Katıl</a>
+      <a class="cta" href="iletisim.html">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<section class="ph-head">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Ana Sayfa</a> / Ekibimize Katıl</p>
+    <h1>Ekibimize katılın.</h1>
+    <p>Çekimlerimizde birlikte çalışacağımız kişileri arıyoruz. Çalışma proje bazlıdır: sabit mesai yok, çekim olduğunda birlikte üretiyoruz. Deneyimin yoksa da başvurabilirsin. Aşağıdaki formu doldurman birkaç dakika sürer.</p>
+  </div>
+</section>
+
+<section class="sec w">
+  <div class="wrap">
+    <div class="roles">
+      <div><b>Kamera önü sunucu</b><p>Tanıtım ve sosyal medya videolarında kameraya rahat konuşan, enerjisi yüksek yüzler.</p></div>
+      <div><b>Kameraman / çekim asistanı</b><p>Çekim günlerinde kamera, ışık ve sesle ekibe destek olacak kişiler.</p></div>
+      <div><b>Video kurgucu</b><p>Ham görüntüyü Reels ve tanıtım videosuna çeviren, ritim duygusu güçlü kurgucular.</p></div>
+      <div><b>Model / oyuncu</b><p>Müşteri çekimlerimizde ve reklam videolarında rol alacak model ve oyuncular.</p></div>
+    </div>
+    <form id="bf" class="bf" novalidate>
+      <h3>Başvuru formu</h3>
+      <div class="r2">
+        <label>Adın<input id="b-ad" name="ad" autocomplete="given-name" required></label>
+        <label>Soyadın<input id="b-soyad" name="soyad" autocomplete="family-name" required></label>
+      </div>
+      <div class="r2">
+        <label>Telefon numaran<input id="b-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required></label>
+        <label><span>E-posta adresin <i>(isteğe bağlı)</i></span><input id="b-eposta" name="eposta" type="email" autocomplete="email"></label>
+      </div>
+      <fieldset id="b-rol"><legend>Hangi alanda yer almak istiyorsun? <i>(birden fazla seçebilirsin)</i></legend>
+        <label class="cb"><input type="checkbox" id="b-rol1" value="Kamera önü sunucu">Kamera önü sunucu</label>
+        <label class="cb"><input type="checkbox" id="b-rol2" value="Kameraman / çekim asistanı">Kameraman / çekim asistanı</label>
+        <label class="cb"><input type="checkbox" id="b-rol3" value="Video kurgucu">Video kurgucu</label>
+        <label class="cb"><input type="checkbox" id="b-rol4" value="Model / oyuncu">Model / oyuncu</label>
+      </fieldset>
+      <div class="addr">
+        <h4>Nerede oturuyorsun?</h4>
+        <div class="r3">
+          <label>Ülke<input id="b-ulke" name="ulke" autocomplete="country-name" value="Türkiye" required></label>
+          <label>İl<input id="b-il" name="il" list="il-liste" autocomplete="address-level1" placeholder="Örneğin Kocaeli" required></label>
+          <label>İlçe<input id="b-ilce" name="ilce" list="ilce-liste" autocomplete="address-level2" placeholder="Örneğin Darıca" required></label>
+        </div>
+        <label>Mahalle<input id="b-mahalle" name="mahalle" autocomplete="address-level3" placeholder="Mahallenin adı" required></label>
+        <label>Açık adres<textarea id="b-adres" name="adres" rows="2" autocomplete="street-address" placeholder="Cadde / sokak, bina no, daire no" required></textarea></label>
+        <datalist id="il-liste"></datalist><datalist id="ilce-liste"></datalist>
+      </div>
+      <div class="r2">
+        <label>Yaşın<input id="b-yas" name="yas" inputmode="numeric" required></label>
+        <label>Deneyimin<select id="b-deneyim" name="deneyim"><option value="">Seç</option><option value="Evet, profesyonel olarak çalıştım">Profesyonel olarak çalıştım</option><option value="Evet, kendi sosyal medyamda ya da hobi olarak">Kendi sosyal medyamda ya da hobi olarak</option><option value="Hayır, ama öğrenmek ve denemek istiyorum">Deneyimim yok, öğrenmek istiyorum</option></select></label>
+      </div>
+      <div class="r2">
+        <label><span>Instagram, YouTube ya da TikTok adın <i>(isteğe bağlı)</i></span><input id="b-sosyal" name="sosyal"></label>
+        <label><span>Örnek çalışma bağlantıların <i>(isteğe bağlı)</i></span><input id="b-ornek" name="ornek" placeholder="Instagram, YouTube, Drive bağlantısı"></label>
+      </div>
+      <fieldset id="b-ekipman"><legend>Kendi ekipmanın var mı? <i>(isteğe bağlı)</i></legend>
+        <label class="cb"><input type="checkbox" id="b-ek1" value="Kamera">Kamera</label>
+        <label class="cb"><input type="checkbox" id="b-ek2" value="Işık">Işık</label>
+        <label class="cb"><input type="checkbox" id="b-ek3" value="Mikrofon">Mikrofon</label>
+        <label class="cb"><input type="checkbox" id="b-ek4" value="Kurgu yapabileceğim bilgisayar">Kurgu bilgisayarı</label>
+      </fieldset>
+      <fieldset id="b-zaman"><legend>Genelde hangi zamanlarda uygunsun?</legend>
+        <label class="cb"><input type="checkbox" id="b-z1" value="Hafta içi gündüz">Hafta içi gündüz</label>
+        <label class="cb"><input type="checkbox" id="b-z2" value="Hafta içi akşam">Hafta içi akşam</label>
+        <label class="cb"><input type="checkbox" id="b-z3" value="Hafta sonu">Hafta sonu</label>
+      </fieldset>
+      <label>Kendini birkaç cümleyle anlat: neden bizimle çalışmak istiyorsun?<textarea id="b-anlat" name="anlat" rows="4" required></textarea></label>
+      <details><summary>Kişisel verilerinle ilgili aydınlatma metni</summary>
+        <p>Ajans bimedya 360° Digital &amp; Creative ("Ajans bimedya") olarak bu formda paylaştığın ad soyad, telefon numarası, e-posta adresi, sosyal medya kullanıcı adı, yaş, adres bilgilerin (ülke, il, ilçe, mahalle, açık adres), örnek çalışma bağlantıları ve başvuru yanıtlarını yalnızca ekip başvurunu değerlendirmek ve seninle iletişime geçmek için kullanırız. Bilgilerin üçüncü kişilerle paylaşılmaz; başvurun Google hizmetlerinde saklanır ve ajansın e-posta adresine bildirilir. Başvuru süreci bittikten sonra bilgilerin en fazla 1 yıl saklanır, ardından silinir. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki haklarını kullanmak için 0540 226 01 23 numaralı telefondan bize ulaşabilirsin.</p>
+      </details>
+      <label class="cb"><input type="checkbox" id="b-onay">Aydınlatma metnini okudum; bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.</label>
+      <p class="err" id="b-err" role="alert"></p>
+      <button class="btn k" id="b-gonder" type="submit">Başvurumu gönder</button>
+      <p class="ok" id="b-ok" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><b>Ajans bimedya</b><p>Çekimden yayına, sosyal medyanız tek ekipte.</p><p>ajansbimedya.com</p></div>
+      <div><b>Hizmetlerimiz</b><a href="kurumsal-cekim.html">Kurumsal Çekim</a><a href="reklam-yonetimi.html">Reklam Yönetimi</a><a href="icerik-uretimi.html">İçerik Üretimi</a></div>
+      <div><b>&nbsp;</b><a href="video-kurgu.html">Video Kurgu</a><a href="model-oyuncu.html">Model ve Oyuncu Çekimi</a><a href="uretici-destegi.html">İçerik Üreticisi Desteği</a></div>
+      <div><b>Bize ulaşın</b><a href="iletisim.html">İletişim formu</a><a href="tel:+905402260123">0540 226 01 23</a><a href="https://www.instagram.com/ajansbimedya/" target="_blank" rel="noopener">@ajansbimedya</a><a href="ekibimize-katil.html">Ekibimize katıl</a></div>
+    </div>
+    <p class="credit">© 2026 Ajans bimedya · Fotoğraflar: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (Jakob Owens, Cemrecan Yurtman, SumUp, Alexander Mass, Sanjeev Nagaraj, Vitaly Gariev, Anthony Lim)</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="ekip.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
