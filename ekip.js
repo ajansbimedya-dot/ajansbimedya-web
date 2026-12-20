@@ -21,7 +21,7 @@
   bf.addEventListener('input', e => { e.target.classList.remove('bad'); e.target.closest('fieldset,label.cb')?.classList.remove('bad'); });
   bf.addEventListener('submit', async e => {
     e.preventDefault();
-    const zorunlu = ['b-ad','b-soyad','b-tel','b-ulke','b-il','b-ilce','b-mahalle','b-adres','b-yas','b-deneyim','b-anlat'];
+    const zorunlu = ['b-ad','b-soyad','b-tel','b-ulke','b-il','b-ilce','b-mahalle','b-yas','b-deneyim','b-anlat'];
     const eksik = zorunlu.filter(i => !$(i).value.trim());
     if ($('b-tel').value.replace(/\D/g, '').length < 10 && !eksik.includes('b-tel')) eksik.push('b-tel');
     zorunlu.forEach(i => $(i).classList.toggle('bad', eksik.includes(i)));
@@ -44,7 +44,7 @@
     ekle('eposta', $('b-eposta').value.trim());
     secili('b-rol').forEach(v => ekle('rol', v));
     // Adres, Google Formdaki "ilçe" sorusunun "Diğer" kutusuna tek satır olarak gider: Ülke / İl / İlçe / Mahalle / Açık adres.
-    const adres = ['b-ulke','b-il','b-ilce','b-mahalle','b-adres'].map(i => $(i).value.trim().replace(/\s+/g, ' ')).join(' / ');
+    const adres = ['b-ulke','b-il','b-ilce','b-mahalle','b-adres'].map(i => $(i).value.trim().replace(/\s+/g, ' ')).filter(Boolean).join(' / ');
     ekle('ilce', '__other_option__'); p.append('entry.' + E.ilce + '.other_option_response', adres);
     ekle('yas', $('b-yas').value.trim());
     ekle('deneyim', $('b-deneyim').value);
