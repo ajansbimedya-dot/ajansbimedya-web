@@ -401,6 +401,11 @@ a:focus-visible{outline:2px solid var(--g);outline-offset:3px}
   const MAIL = 'ajansbimedya@gmail.com';
   const bf = $('bf');
   const secili = id => [...document.querySelectorAll('#'+id+' input:checked')].map(x => x.value);
+  // Reklamdan gelen (ör. ?basvuru=sunucu&utm_source=instagram&utm_campaign=sunucu-ilani): rol hazır seçili, kaynak başvuruya yazılır.
+  const q = new URLSearchParams(location.search);
+  const ROL = {sunucu:'b-rol1', kameraman:'b-rol2', kurgucu:'b-rol3', model:'b-rol4'}[q.get('basvuru')];
+  if (ROL) $(ROL).checked = true;
+  const KAYNAK = q.get('utm_campaign') ? [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join(' / ') : (q.get('basvuru') ? 'bağlantı: ' + q.get('basvuru') : 'Site');
   bf.addEventListener('input', e => { e.target.classList.remove('bad'); e.target.closest('fieldset,label.cb')?.classList.remove('bad'); });
   bf.addEventListener('submit', async e => {
     e.preventDefault();
@@ -428,7 +433,7 @@ a:focus-visible{outline:2px solid var(--g);outline-offset:3px}
       'Deneyim': $('b-deneyim').value, 'Sosyal medya': $('b-sosyal').value.trim() || '-',
       'Örnek çalışmalar': $('b-ornek').value.trim() || '-', 'Ekipman': secili('b-ekipman').join(', ') || '-',
       'Uygun zamanlar': secili('b-zaman').join(', '), 'Kendini anlatışı': $('b-anlat').value.trim(),
-      'Aydınlatma onayı': 'Evet'
+      'Aydınlatma onayı': 'Evet', 'Kaynak': KAYNAK
     };
     const btn = $('b-gonder');
     if (!MAIL || /claude/i.test(location.hostname)) { $('b-err').textContent = 'Bu önizlemede gönderim kapalı. Site kendi adresinde yayına alınınca başvurular doğrudan e-postamıza gelecek.'; return; }
@@ -436,7 +441,7 @@ a:focus-visible{outline:2px solid var(--g);outline-offset:3px}
     try {
       const r = await fetch('https://formsubmit.co/ajax/' + MAIL, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(veri)});
       if (!r.ok) throw new Error(r.status);
-      bf.reset();
+      bf.reset(); if (ROL) $(ROL).checked = true;
       $('b-ok').textContent = 'Başvurun bize ulaştı, teşekkürler! Başvuruları tek tek inceliyoruz; uygun bulursak seninle telefondan iletişime geçeceğiz.';
     } catch (err) {
       $('b-err').textContent = 'Başvurun şu an gönderilemedi. Lütfen biraz sonra yeniden dene ya da 0540 226 01 23 numarasından bize ulaş.';
