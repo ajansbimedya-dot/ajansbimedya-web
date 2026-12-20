@@ -169,6 +169,14 @@ footer a{color:#aaa}
 a:focus-visible{outline:2px solid var(--g);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ph img{transition:none}.svc:hover .ph img{transform:none}}
 </style>
+<script>
+/* https'e geçiş: sertifika geçerliyse http ziyaretçisini https'e taşır; değilse sayfa olduğu gibi kalır. */
+if (location.protocol === 'http:' && /(^|\.)ajansbimedya\.com$/.test(location.hostname)) {
+  fetch('https://ajansbimedya.com/CNAME', {mode:'no-cors', cache:'no-store'})
+    .then(() => location.replace('https://ajansbimedya.com' + location.pathname + location.search + location.hash))
+    .catch(() => {});
+}
+</script>
 </head>
 <body>
 
