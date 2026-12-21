@@ -74,6 +74,7 @@ nav a.cta:hover,nav a.cta[aria-current=page]{background:var(--gl);color:var(--k)
 
 /* Sayfa başlığı (görselsiz sayfalar) */
 .ph-head{padding:clamp(120px,16vw,180px) 0 clamp(40px,6vw,64px)}
+.ph-head .jump{margin-top:24px}
 .ph-head p{color:var(--mute);font-size:17px;max-width:62ch;margin:0}
 
 /* Hizmet kartları */
