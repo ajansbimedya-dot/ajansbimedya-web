@@ -170,6 +170,8 @@ label.cb{display:flex;align-items:center;gap:10px;font-weight:500;min-height:44p
 label.cb:has(input:checked){border-color:var(--gd);background:#fbf4dc}
 .bf>label.cb{border-radius:6px;padding:10px 14px;align-items:flex-start}
 input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:var(--gd)}
+.bf input[type=radio]{width:20px;height:20px;min-height:0;margin:0;padding:0;border:0;flex:none;accent-color:var(--gd)}
+fieldset[hidden]{display:none}
 fieldset.bad legend,label.cb.bad{color:#c0392b}
 .bf .bad{border-color:#c0392b}
 details{font-size:14px;color:#444}
